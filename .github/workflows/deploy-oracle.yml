@@ -1,7 +1,7 @@
 # On every push to master: SSH into the Oracle box and redeploy.
 # The deploy key is restricted server-side to ~/bin/actual-deploy, which
 # syncs ~/actual to origin/master and runs deploy/oracle/deploy.sh.
-# Secrets: DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS, DEPLOY_USER, DEPLOY_HOST.
+# Secrets: DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS, DEPLOY_USER, DEPLOY_HOST, DEPLOY_PORT.
 
 name: Deploy to Oracle
 
@@ -28,5 +28,5 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
       - name: Build and swap container
         run: |
-          ssh -o ServerAliveInterval=30 \
+          ssh -o ServerAliveInterval=30 -p "${{ secrets.DEPLOY_PORT }}" \
             "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" deploy
